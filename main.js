@@ -18,9 +18,6 @@ if(on)s=`Aberta agora, até ${o[1]}h`;else if(o&&h<o[0])s=`Abre hoje às ${o[0]}
 document.body.classList.toggle("on",on);$("[data-status2]").textContent=s;$("[data-est]").textContent=on?"Aberta agora":"Fechada agora";$("[data-status]").textContent=on?`até as ${o[1]}h de hoje`:s.toLowerCase();const F=$("[data-frase]");if(F.dataset.t!=f){F.textContent=f;F.dataset.t=f;pal(F)}
 $$(".hor li").forEach(l=>{const t=+l.dataset.d==d;l.classList.toggle("hoje",t);l.querySelector(".agora")?.remove();if(t&&on){const a=document.createElement("i");a.className="agora"+(h>17?" dir":"");a.style.left=(h-5)/17*100+"%";l.querySelector(".tr").append(a)}})};
 hora();setInterval(hora,6e4);
-// monte o seu mais
-const ops=$$(".ops button"),soma=()=>{const m=ops.filter(b=>b.getAttribute("aria-pressed")=="true").map(b=>b.dataset.m);const c=$("[data-conta]");c.textContent=m.join(" + ")||"Escolha pelo menos um";c.classList.remove("muda");void c.offsetWidth;c.classList.add("muda");const a=$("[data-soma]");a.href=wa(m.length?`Olá! Vi o site da Mais Fitness e tenho interesse em: ${m.join(" + ")}. Como funciona?`:"Olá! Vi o site da Mais Fitness e quero saber como começar a treinar.");a.target="_blank";a.rel="noopener"};
-ops.forEach(b=>b.onclick=()=>{b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!="true");soma()});soma();
 // a logo do menu aparece quando a grande sai da tela; o WhatsApp, junto
 new IntersectionObserver(([e])=>{nav.classList.toggle("s",!e.isIntersecting);$(".wa").classList.toggle("off",e.isIntersecting)},{rootMargin:"-70px 0px 0px"}).observe($(".topo__l"));
 // cada bloco entra uma vez, quando aparece
